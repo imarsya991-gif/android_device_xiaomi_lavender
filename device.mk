@@ -34,6 +34,8 @@ TARGET_SCREEN_HEIGHT := 2340
 TARGET_SCREEN_WIDTH := 1080
 
 # Camera
+WITH_LAVENDER_LEICA_CAMERA ?= true
+
 PRODUCT_PACKAGES += \
     camera.sdm660 \
     libMegviiFacepp-0.5.2 \
@@ -97,8 +99,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     firmware_wlan_mac.bin_symlink
 
+# Dolby
+PRODUCT_PACKAGES += \
+    LunarisDolby
+
 # Vendor files
 $(call inherit-product, vendor/xiaomi/lavender/lavender-vendor.mk)
+
+# Leica Camera (MiuiCamera)
+ifneq ($(WITH_LAVENDER_LEICA_CAMERA),false)
+$(call inherit-product, vendor/xiaomi/lavender/miuicamera/config.mk)
+endif
 
 # AOSP DEVICE
 PRODUCT_NAME := aosp_lavender
@@ -107,3 +118,5 @@ PRODUCT_MODEL := Redmi Note 7 (AOSP)
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MANUFACTURER := Xiaomi
 
+# Sign keys
+-include vendor/private/keys/keys.mk
